@@ -1,0 +1,105 @@
+<!-- <h2>Parties</h2>
+
+<p *ngIf="loading">Loading...</p>
+
+<ul>
+  <li *ngFor="let p of parties">
+    {{ p.name }} – {{ p.email }}
+  </li>
+</ul> -->
+
+<div class="bg-light">
+  <div class="topConatinaer">
+    <span></span>
+    <button type="button" class="btn button" (click)="goToCreateParty()">Create Party</button>
+  </div>
+
+  <div style="box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px; padding: 18px;">
+    <div class="row m-0" style="display:flex; justify-content: space-between; width: 100%;">
+      <div class="col-3 infoBox">
+        <span>All Parties</span>
+        <div>10</div>
+      </div>
+      <div class="col-3 infoBox">
+        <span>To Collect</span>
+        <div>52620</div>
+      </div>
+      <div class="col-3 infoBox">
+        <span>To Pay</span>
+        <div>532263</div>
+      </div>
+    </div>
+
+    <div class="row m-0">
+      <div class="col-3 p-0">
+        <select class="form-select mt-3" >
+          <option value="all">All Parties</option>
+          <option value="Customer">Only Customers</option>
+          <option value="suppliers">Only Suppliers</option>
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <table class="table table-hover mt-3 table-bordered">
+        <thead>
+          <tr>
+            <th>Party Name</th>
+            <th>Mobile Number</th>
+            <th>Balance</th>
+            <th>Party Type</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- <tr *ngFor="let party of filteredParties; let i = index"> -->
+            <tr *ngFor="let party of parties; let i = index"   data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+
+            <td>{{ party.name }}</td>
+            <td>{{ party.mobileNumber }}</td>
+            <td>{{party.balance}}</td>
+            <td>{{ party.type }}</td>
+            <td>
+            </td>
+            
+      <!-- Modal -->
+       <h5 class="modal-title" id="staticBackdropLabel">
+
+</h5>
+<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div>
+                <!-- <input type="checkbox" [(ngModel)]="showItemDetails" (change)="toggleshowItemDetails()">Show Item Details -->
+              </div>
+              
+<div class="modal-body" >
+  <table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Voucher No</th>
+      <th>Invoice Type</th>
+      <th>Amount</th>
+      <th>Balance</th>
+    </tr>
+  </thead>
+  
+</table>
+</div>
+</div></div></div>
+
+<ng-template #noData>
+  <p class="text-muted">No transactions found for this party.</p>
+</ng-template>
+
+                </tr>
+        </tbody>
+      </table>
+      <div>
+        
+
+      </div>
+    </div>
+  </div>
+</div>

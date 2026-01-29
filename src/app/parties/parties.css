@@ -1,0 +1,13 @@
+.infoBox{
+    border: 2px solid green;
+    border-radius: 9px;
+}
+.topConatinaer{
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 22px;
+}
+.button{
+    background-color: #00aa9a;
+    color: white;
+}

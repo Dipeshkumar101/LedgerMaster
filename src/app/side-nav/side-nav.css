@@ -1,0 +1,14 @@
+.mainContainer{
+background-color: #009688;
+/* background-color: #FFF4EA; */
+height: 100vh;
+}
+.mainContainer ul li{
+    list-style-type: none;
+
+}
+.mainContainer ul li  a{
+    /* color: rgb(239, 108, 0); */
+    color: #ECFFFE;
+    text-decoration: none;
+}

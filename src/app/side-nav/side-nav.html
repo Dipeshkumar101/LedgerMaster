@@ -1,0 +1,59 @@
+<!-- <ul style="background-color: aqua;">
+    <li>
+      <a routerLink="/dashboard">Dashboard</a>
+  </li>
+  <li>
+      <a routerLink="/parties">Parties</a>
+  </li>
+    <li>
+      <a routerLink="/items">Items</a>
+  </li>
+</ul> -->
+
+
+
+
+<div class="mainContainer">
+<ul>
+    <li>
+         <a routerLink="/dashboard">Dashboard</a>
+    </li>
+     <li >
+        
+        
+        
+         <a routerLink="/parties">Parties</a>
+         
+        
+    </li>
+    <li >
+        
+        
+        
+         <a routerLink="/items">Items</a>
+         
+        
+    </li>
+    <li>
+         <a routerLink="/purchase">Purchase</a>
+    </li>
+    <li>
+         <a routerLink="/sale">Sale</a>
+    </li>
+    <li>
+        <div (click)="showSubmenu = !showSubmenu" style="cursor: pointer;">
+        <a routerLink="/transaction">transaction</a>
+        </div>
+         <ul *ngIf="showSubmenu">
+            <li>
+                <a routerLink="/transaction/recipet">Receipt</a>
+            
+            </li>
+            <li>
+                <a routerLink="/transaction/payment">Payment</a> 
+            </li>
+         </ul>
+    </li>
+    
+</ul>
+</div>

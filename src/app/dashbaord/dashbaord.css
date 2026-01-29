@@ -1,0 +1,41 @@
+.head{
+    
+    height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 8%;
+    font-size: larger;
+
+        background: #ECFFFE;
+    /* mix-blend-mode: color; */
+    /* color: #009688; */
+    /* background-color: rgb(239, 108, 0); */
+    font-weight: 500;
+    line-height: 1.1;
+    /* color: white; */
+    background: #ECFFFE;
+    color: #009688;
+
+}
+.dArrow{
+    height: 35px;
+    
+}
+.cash, .bankBalances{
+        /* border: 2px solid #3b322c; */
+    height: 130px;
+    width: 45%;
+    /* border-radius: 10px 12px; */
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+.amountspayable {
+ box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+}
+.specialShadow{
+    /* box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px; */
+box-shadow: rgba(0, 0, 0, 0.2) 0px 12px 28px 0px, rgba(0, 0, 0, 0.1) 0px 2px 4px 0px, rgba(255, 255, 255, 0.05) 0px 0px 0px 1px inset;
+}
