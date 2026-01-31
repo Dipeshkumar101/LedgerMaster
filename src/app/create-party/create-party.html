@@ -19,13 +19,13 @@
       <label class="col-4 col-form-label">Party type</label>
       <div class="col-7">
       <div class="form-check form-check-inline">
-        <input class="form-check-input" type="radio" value="Customer" formControlName="type" id="Customer" [ngClass]="{
+        <input class="form-check-input" type="radio" value="customer" formControlName="type" id="Customer" [ngClass]="{
         'is-invalid': partyDetail.get('type')?.touched && partyDetail.get('type')?.invalid
       }">
         <label class="form-check-label" for="customers">Customer</label>
       </div>
       <div class="form-check form-check-inline">
-        <input class="form-check-input" type="radio" value="Suppliers" formControlName="type" id="Suppliers" [ngClass]="{
+        <input class="form-check-input" type="radio" value="supplier" formControlName="type" id="Suppliers" [ngClass]="{
         'is-invalid': partyDetail.get('type')?.touched && partyDetail.get('type')?.invalid
       }">
         <label class="form-check-label" for="Suppliers">Suppliers</label>

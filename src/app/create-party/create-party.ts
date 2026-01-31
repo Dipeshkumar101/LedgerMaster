@@ -1,21 +1,13 @@
-// import { Component } from '@angular/core';
-
-// @Component({
-//   selector: 'app-create-party',
-//   imports: [],
-//   templateUrl: './create-party.html',
-//   styleUrl: './create-party.css',
-// })
-// export class CreateParty {
-
-// }
-
-
-
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators
+} from '@angular/forms';
 import { Router } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-create-party',
@@ -25,70 +17,89 @@ import { Router } from '@angular/router';
   styleUrl: './create-party.css'
 })
 export class CreateParty {
-  [x: string]: any;
+
+  private API_URL = 'http://localhost:6100/createParty';
+
   partyDetail = new FormGroup({
     partyname: new FormControl('', Validators.required),
-    type: new FormControl('', Validators.required),
-    openingBalance: new FormControl(''),
+    type: new FormControl('', Validators.required), // customer | supplier
+    openingBalance: new FormControl(0),
     address: new FormControl(''),
     state: new FormControl(''),
-    isGst: new FormControl('Unregisterde', Validators.required),
-    GSTIN: new FormControl(''), // Conditionally required
-    mobile: new FormControl('', [Validators.required, Validators.pattern('^[0-9]{10}$')]),
-    openingType: new FormControl()
+    isGst: new FormControl('Unregistered', Validators.required),
+    GSTIN: new FormControl(''),
+    mobile: new FormControl('', [
+      Validators.required,
+      Validators.pattern('^[0-9]{10}$')
+    ]),
+    openingType: new FormControl('') // Dr / Cr
   });
 
-  constructor( private router: Router,) { }
+  constructor(
+    private router: Router,
+    private http: HttpClient
+  ) {}
 
-  // ngOnInit() {
-  //   const partyToEdit = this.party.partyToEdit;
-  //   if (partyToEdit) {
-  //     this.partyDetail.patchValue(partyToEdit);
-  //   }
-
-  //   // Conditionally validate GSTIN if GST is "registered"
-  //   this.partyDetail.get('isGst')?.valueChanges.subscribe(value => {
-  //     const gstinControl = this.partyDetail.get('GSTIN');
-  //     if (value === 'registered') {
-  //       gstinControl?.setValidators([Validators.required]);
-  //     } else {
-  //       gstinControl?.clearValidators();
-  //       gstinControl?.setValue('');
-  //     }
-  //     gstinControl?.updateValueAndValidity();
-  //   });
-  // }
-
+  // 🔹 CREATE PARTY
   createParty() {
-    // if (this.partyDetail.invalid) {
-    //   this.partyDetail.markAllAsTouched();
-    //   return;
-    // }
 
-    // // this.sendPartyDetails();
-    // this.partyDetail.reset({ isGst: 'Unregisterde' });
+    console.log('Form Status:', this.partyDetail.status);
+    console.log('Raw Form Value:', this.partyDetail.value);
+
+    if (this.partyDetail.invalid) {
+      console.warn('Form is INVALID');
+      this.partyDetail.markAllAsTouched();
+      return;
+    }
+
+    const form = this.partyDetail.value;
+
+    // 🔹 Map form → backend payload
+    // const payload = {
+    //   name: form.partyname,
+    //   gstNumber: form.isGst === 'Registered' ? form.GSTIN : null,
+    //   openingBalance: form.openingBalance || 0,
+    //   address: form.address,
+    //   mobileNumber: form.mobile,
+    //   category: form.type, // customer | supplier
+    //   gender: 'male' // static for now
+    // };
+const payload = {
+  name: form.partyname,
+  mobileNumber: form.mobile,
+  openingBalance: form.openingBalance,
+  category: form.type // customer | supplier
+};
+
+    console.log('Payload sent to API:', payload);
+
+    // 🔹 API CALL
+    this.http.post(this.API_URL, payload).subscribe({
+      next: (res) => {
+        console.log('API Response:', res);
+        alert('Party created successfully');
+
+        // reset form
+        this.partyDetail.reset({
+          openingBalance: 0,
+          isGst: 'Unregistered'
+        });
+
+        // optional navigation
+        // this.router.navigate(['/parties']);
+      },
+      error: (err) => {
+        console.error('API Error:', err);
+        alert(err.error?.message || 'Something went wrong');
+      }
+    });
   }
 
-  // sendPartyDetails() {
-  //   const data = this.partyDetail.value;
-
-  //   if (this.party.editIndex >= 0) {
-  //     this.party.partiesdetails[this.party.editIndex] = data;
-  //     this.party.editIndex = -1;
-  //     this.party.partyToEdit = null;
-  //   } else {
-  //     this.party.partiesdetails.push(data);
-  //     console.log(this.party.partiesdetails,"partydetails........");
-      
-  //   }
-  // }
-  goToCreateParty(){
-    console.log("create party called");
-    
-     this.router.navigate(['/create-party']);
-
+  goToCreateParty() {
+    this.router.navigate(['/create-party']);
   }
+
   get showGstField(): boolean {
-    return this.partyDetail.get('isGst')?.value === 'registered';
+    return this.partyDetail.get('isGst')?.value === 'Registered';
   }
 }
