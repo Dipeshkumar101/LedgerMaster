@@ -1,0 +1,118 @@
+<div class="topDiv">Party Detail</div>
+
+<div class="partyDetailForm">
+  <form action="" [formGroup]="partyDetail" (ngSubmit)="createParty()">
+    <!-- Party Name -->
+    <div class="row mb-3">
+      <label for="" class="col-4 col-form-label">Name</label>
+      <div class="col-7">
+        <input type="text" placeholder="Party Name" formControlName="partyname" class=" form-control"  [ngClass]="{
+        'is-invalid': partyDetail.get('partyname')?.touched && partyDetail.get('partyname')?.invalid
+      }">
+      </div>
+      <div *ngIf="partyDetail.get('partyname')?.touched && partyDetail.get('partyname')?.invalid" class="text-danger">
+  Party name is required.
+</div>
+    </div>
+    <!-- party type -->
+    <div class="row mb-3">
+      <label class="col-4 col-form-label">Party type</label>
+      <div class="col-7">
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" value="Customer" formControlName="type" id="Customer" [ngClass]="{
+        'is-invalid': partyDetail.get('type')?.touched && partyDetail.get('type')?.invalid
+      }">
+        <label class="form-check-label" for="customers">Customer</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" value="Suppliers" formControlName="type" id="Suppliers" [ngClass]="{
+        'is-invalid': partyDetail.get('type')?.touched && partyDetail.get('type')?.invalid
+      }">
+        <label class="form-check-label" for="Suppliers">Suppliers</label>
+      </div>
+      </div>
+       <div *ngIf="partyDetail.get('type')?.touched && partyDetail.get('type')?.invalid" class="text-danger">
+  Party name is required.
+</div>
+    </div>
+     <!-- Address -->
+     <div class="row mb-3">
+      <label for=""  class="col-4 col-form-label">Address</label>
+      <div class="col-7">
+        <textarea name="" id="" placeholder="Address" formControlName="address" class="form-control "></textarea>
+      </div>
+     </div>
+    <!-- Opening Balance -->
+     <div class="row mb-3">
+      <label class="col-4 col-form-label">opening Balance</label>
+      <div class="col-3">
+      <input type="number" placeholder="Enter Opnening Balance" formControlName="openingBalance" class="form-control">
+      </div>
+      <div class="col-4 cr-drBox">
+        <select class="form-select" aria-label="" formControlName="openingType">
+  <option  value="Cr">Cr</option>
+  <option selected value="Dr">Dr</option>
+  
+</select>
+
+<!-- <label for="">Dr/Cr</label>
+<div class="">
+  <input type="text">
+</div> -->
+      </div>
+     </div>
+     <!-- State -->
+   <div class="row mb-3">
+    <label class="col-4 col-form-label">State</label>
+    <div class="col-7">
+      <input type="text" placeholder="state" formControlName="state" class="form-control">
+    </div>
+   </div>
+   <!-- Check GST -->
+    <div class="row mb-3">
+      <label class="col-4 col-form-label">GSTIN</label>
+      <div class="col-7">
+  <select class="form-select" aria-label="" formControlName="isGst">
+  <option selected value="registered">Registered</option>
+  <option  value="Unregisterde">Unregisterde</option>
+  <option value="Composition">Composition</option>
+  <option value="Govt">Govt. Body</option>
+</select>
+      </div>
+    </div>
+  
+    <!-- GSTIN -->
+     <div class="row mb-3"  *ngIf="showGstField">
+      <label class="col-4 col-form-label">GSTIN Number</label>
+      <div class="col-4">
+ <input type="number" placeholder="GSTIN No." formControlName="GSTIN" class="form-control"
+        >
+        <div *ngIf="showGstField && partyDetail.get('GSTIN')?.touched && partyDetail.get('GSTIN')?.errors?.['required']" class="text-danger">
+  GSTIN is required for registered parties.
+</div>
+      </div>
+      <div class="col-3">
+ <a href="https://services.gst.gov.in/services/searchtp" class="btn button"> Validate GSTIN Online </a>
+      </div>
+     </div>
+    <!-- Mobile Number -->
+     <div class="row mb-3">
+      <label class="col-4 col-form-label">Mobile Number</label>
+      <div class="col-7">
+<input type="number" placeholder="Mobile number" formControlName="mobile" class="form-control" [ngClass]="{
+        'is-invalid': partyDetail.get('mobile')?.touched && partyDetail.get('mobile')?.invalid
+      }">
+      </div>
+      <div *ngIf="partyDetail.get('mobile')?.touched && partyDetail.get('mobile')?.errors?.['required']" class="text-danger">
+  Mobile number is required.
+</div>
+<div *ngIf="partyDetail.get('mobile')?.errors?.['pattern']" class="text-danger">
+  Enter a valid 10-digit mobile number.
+</div>
+     </div>
+    <div class="row">
+      <div class="col-11 d-flex justify-content-end ">
+    <button class="btn button ">Save</button></div></div>
+
+  </form>
+</div>

@@ -1,1 +1,96 @@
-<p>items works!</p>
+<div >
+<div class="topItemConatiner">
+
+
+
+    <button type="button" (click)="toggleEditMode()" style="border: none; background-color: white;"> <img
+            src="editIcon.png" alt="" style="width: 30px;"></button>
+    <button type="button" (click)="goToAddItem()" style="border: none; background-color: white;"> <img src="addIcon.png"
+            alt="" style="width: 30px;"> </button>
+</div>
+<div style="padding: 22px;">
+    <div class="row">
+        <div class="col-3">
+            <input class="form-control me-2" type="search" placeholder="Search Items" aria-label="Search"   [(ngModel)]="searchTerm"
+  (input)="filterItems()">
+        </div>
+    
+        <div class="col-3">
+
+
+            <select class="form-select" aria-label="Default select example" (change)="filterByGroup($event)">
+            <option disabled selected >Select Group</option>
+            <option [value]="group" *ngFor="let group of itemGroup ">{{group}}</option> 
+            <option value="all">All</option>
+            
+            </select>
+        </div>
+        <div class="col-4">
+            <button class="btn lowStockBtn">Show Low Stock Items</button>
+        </div>
+
+
+
+
+
+
+
+    </div>
+    <table class="table table-hover mt-3 table-bordered">
+        <thead>
+            <tr>
+                <th></th>
+                <th scope="col">Item Name</th>
+                <th scope="col">Group</th>
+                
+                <th scope="col">Stock QTY</th>
+                <th>ITEM Unit</th>
+                <!-- <th scope="col">Selling Price</th>
+                <th scope="col">Purchase Price</th> -->
+
+
+
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of items; let i = index">
+
+                <td style="width :32px">
+                    <ng-container *ngIf="isEditMode"><input type="checkbox"  (change)="gotoEditItem($event, item)"/> </ng-container>
+                </td>
+                <td>{{item.itemName}}</td>
+                <td>{{item.itemGroup}}</td>
+    
+                <td>{{item.itemOpeningStock}}</td>
+                <td>{{item.unitCode}}</td>
+                <!-- <td>{{item.itemSalePrice}}</td>
+                <td>{{item.itemPurchasePrice}}</td> -->
+
+                <!-- 
+      <td><div >
+          <button style="border: none; margin-right:4px; background-color: white; padding: 0;">
+            <img src="editIcon.png" alt=""  style="width: 30px;">
+          </button>
+        <button  style="border: none; background-color: white; padding: 0;">
+            <img src="deleteIcon.png" alt=""  style="width: 30px;">
+        </button> 
+      </div></td> -->
+            </tr>
+            <!-- <tr>
+                <td><ng-container *ngIf="isEditMode">
+                        <input type="checkbox" /> </ng-container></td>
+
+
+
+
+                <td>cdcf</td>
+                <td>12356565</td>
+                <td>5222 Dr.</td>
+                <td>s</td>
+                <td></td>
+                <td></td>
+            </tr> -->
+        </tbody>
+    </table>
+</div>
+</div>

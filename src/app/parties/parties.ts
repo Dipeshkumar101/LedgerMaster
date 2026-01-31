@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Party } from '../services/party';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-parties',
@@ -14,26 +15,24 @@ export class Parties {
   parties: any[] = [];
   selectedType: string = 'all';
   loading = true;
-  // get filteredParties() {
-  //   if (!this.selectedType || this.selectedType.toLowerCase() === 'all') {
-  //     return this.parties;
-  //   }
 
-  //   return this.parties.filter(p =>
-  //     p.type?.trim().toLowerCase() === this.selectedType.toLowerCase()
-  //   );
-  // }
-  constructor(private partyService: Party) {}
+  constructor( private partyService: Party, private router: Router ) {}
 
-  
+//  for filter parties
+  get filteredParties() {
+    if (!this.selectedType || this.selectedType.toLowerCase() === 'all') {
+      return this.parties;
+    }
+    return this.parties.filter(p =>
+      p.type?.trim().toLowerCase() === this.selectedType.toLowerCase()
+    );
+  }
 
   ngOnInit() {
-    console.log("parties called");
-    this.partyService.getParties().subscribe({
+      this.partyService.getParties().subscribe({
       next: (data) => {
         this.parties = data;
         this.loading = false;
-        console.log(this.parties, "parties from api");
         
       },
       error: (err) => {
@@ -42,12 +41,8 @@ export class Parties {
       }
     });
   }
-  goToCreateParty(){
-
+   goToCreateParty() {
+    this.router.navigate(['/parties/createParty']);
   }
 
-
-  
-
-  
 }

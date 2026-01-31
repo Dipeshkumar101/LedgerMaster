@@ -1,0 +1,18 @@
+.topItemConatiner{
+    display: flex;
+    justify-content: flex-end;
+    padding: 9px 22px;
+}
+.button{
+    background-color: #00aa9a;
+    color: white;
+}
+.lowStockBtn
+{
+
+    background-color: white;
+    color: #0099aa;
+    border: 2px solid #00aa9a;
+    font-weight: 500;
+}
+
